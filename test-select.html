@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Test select</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Prueba 1: select simple, sin nada más</h1>
+  <select id="s1">
+    <option value="">-- elige --</option>
+    <option value="a">Opción A</option>
+    <option value="b">Opción B</option>
+  </select>
+  <p id="out1">(sin cambios)</p>
+
+  <h1>Prueba 2: select dentro de tabla con mi CSS (.table-wrap, .card)</h1>
+  <div class="table-wrap card">
+    <table class="calc-table">
+      <thead><tr><th>Col</th></tr></thead>
+      <tbody id="tbody2"></tbody>
+    </table>
+  </div>
+  <p id="out2">(sin cambios)</p>
+
+  <h1>Prueba 3: select metido con innerHTML (como hace la app real)</h1>
+  <div id="host3"></div>
+  <p id="out3">(sin cambios)</p>
+
+  <h1>Prueba 4: select que se reconstruye a sí mismo al cambiar (como hace la app real)</h1>
+  <div id="host4"></div>
+  <p id="out4">cambios: 0</p>
+
+  <script>
+    let p4count = 0;
+    function renderP4(selectedValue) {
+      const host = document.getElementById('host4');
+      host.innerHTML = '<select id="s4"><option value="">-- elige --</option><option value="a" ' + (selectedValue==='a'?'selected':'') + '>Opción A</option><option value="b" ' + (selectedValue==='b'?'selected':'') + '>Opción B</option><option value="c" ' + (selectedValue==='c'?'selected':'') + '>Opción C</option></select>';
+    }
+    renderP4('');
+    document.body.addEventListener('change', (e) => {
+      if (e.target.id === 's4') {
+        p4count++;
+        document.getElementById('out4').textContent = 'cambios: ' + p4count + ' | último valor: ' + e.target.value;
+        renderP4(e.target.value); // rebuild self, synchronously, inside own change event — like the real app
+      }
+    });
+
+    document.getElementById('s1').addEventListener('change', (e) => {
+      document.getElementById('out1').textContent = 'Elegiste: ' + e.target.value;
+    });
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td><select id="s2"><option value="">-- elige --</option><option value="a">Opción A</option><option value="b">Opción B</option></select></td>';
+    document.getElementById('tbody2').appendChild(tr);
+    document.getElementById('s2').addEventListener('change', (e) => {
+      document.getElementById('out2').textContent = 'Elegiste: ' + e.target.value;
+    });
+
+    document.getElementById('host3').innerHTML = '<select id="s3"><option value="">-- elige --</option><option value="a">Opción A</option><option value="b">Opción B</option></select>';
+    document.getElementById('s3').addEventListener('change', (e) => {
+      document.getElementById('out3').textContent = 'Elegiste: ' + e.target.value;
+    });
+
+    // Delegated listener on body, like the real app does
+    document.body.addEventListener('change', (e) => {
+      if (e.target.tagName === 'SELECT') console.log('BODY delegated caught:', e.target.id, e.target.value);
+    });
+  </script>
+</body>
+</html>

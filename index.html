@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Façade CO₂ Calculator</title>
+  <link rel="stylesheet" href="styles.css?v=106" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="titles">
+      <h1 id="app-title">Façade CO₂ Calculator</h1>
+      <p id="app-subtitle"></p>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="contributor-button" data-tab="contributors" aria-controls="view">Contribute to the tool</button>
+      <button type="button" id="lang-toggle">ES</button>
+      <img class="idom-logo" src="idom-logo.png" alt="IDOM" width="120" height="29" />
+    </div>
+  </header>
+  <nav id="tabs"></nav>
+  <main id="view"></main>
+  <footer class="app-footer">data/materials.json — versioned with Git · see the "Future developments" tab for data sources</footer>
+
+  <!-- The ?v= query param is bumped on every change so browsers/dev-servers
+       that don't send cache-control headers (e.g. `python3 -m http.server`)
+       can't serve a stale copy of these files after an edit. -->
+  <script src="i18n.js?v=103"></script>
+  <script src="data-i18n.js?v=4"></script>
+  <script src="calc.js?v=23"></script>
+  <script src="thermal.js?v=7"></script>
+  <script src="thermal-ui.js?v=17"></script>
+  <script src="facade-view.js?v=20"></script>
+  <script src="app.js?v=141"></script>
+</body>
+</html>
